@@ -1,9 +1,72 @@
 {
-  "updated": "2026-12-17T16:00:00-08:00",
+  "updated": "2026-12-30T19:50:17.934Z",
   "base": "CAD",
   "currencies": [
-    { "code": "USD", "name": "US Dollar", "buy": 1.4099, "sell": 1.4630 },
-    { "code": "EUR", "name": "Euro", "buy": null, "sell": null },
-    { "code": "GBP", "name": "British Pound", "buy": null, "sell": null }
+    {
+      "code": "USD",
+      "name": "US Dollar",
+      "buy": 1.4054,
+      "sell": 1.4571
+    },
+    {
+      "code": "EUR",
+      "name": "Euro",
+      "buy": 1.4864,
+      "sell": 1.5566
+    },
+    {
+      "code": "GBP",
+      "name": "British Pound",
+      "buy": 1.7851,
+      "sell": 1.8653
+    },
+    {
+      "code": "CHF",
+      "name": "Swiss Franc",
+      "buy": 1.6243,
+      "sell": 1.703
+    },
+    {
+      "code": "AUD",
+      "name": "Australian Dollar",
+      "buy": 0.9128,
+      "sell": 0.9592
+    },
+    {
+      "code": "NZD",
+      "name": "New Zealand Dollar",
+      "buy": 0.7493,
+      "sell": 0.8153
+    },
+    {
+      "code": "HKD",
+      "name": "Hong Kong Dollar",
+      "buy": 0.1766,
+      "sell": 0.19
+    },
+    {
+      "code": "SGD",
+      "name": "Singapore Dollar",
+      "buy": 1.0515,
+      "sell": 1.153
+    },
+    {
+      "code": "CNY",
+      "name": "Chinese Yuan",
+      "buy": 0.2057,
+      "sell": 0.2232
+    },
+    {
+      "code": "JPY",
+      "name": "Japanese Yen",
+      "buy": 0.0087,
+      "sell": 0.009127
+    },
+    {
+      "code": "MXN",
+      "name": "Mexican Peso",
+      "buy": 0.06868,
+      "sell": 0.07774
+    }
   ]
 }
