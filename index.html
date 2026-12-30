@@ -41,6 +41,7 @@
   section.alt { background:var(--bg); }
   h2.t { font-size:28px; margin:0 0 8px; color:var(--navy); }
   p.sub { color:var(--muted); margin:0 0 30px; }
+  .board.bullion { max-width:640px; box-shadow:0 2px 10px rgba(0,0,0,.08); border:1px solid var(--line); }
   .grid3 { display:grid; grid-template-columns:repeat(3,1fr); gap:22px; }
   .card { background:#fff; border:1px solid var(--line); border-radius:10px; padding:22px; }
   .card h3 { margin:0 0 8px; color:var(--navy); font-size:18px; }
@@ -69,14 +70,14 @@
 <body>
 <header><div class="wrap">
   <a class="brand" href="#"><svg xmlns="http://www.w3.org/2000/svg" width="200" height="55" role="img" aria-label="Finex Forex" viewBox="0 0 330 90"><g transform="translate(4,13)"><polygon points="2.0 33.0 44.0 19.0 62.0 27.0 20.0 41.0" fill="#4ade80"/><polygon points="2.0 33.0 20.0 41.0 20.0 51.0 2.0 43.0" fill="#16a34a"/><polygon points="20.0 41.0 62.0 27.0 62.0 37.0 20.0 51.0" fill="#16a34a" opacity=".8"/><path d="M2 35.5L20 43.5L62 29.5" stroke="#0b1f33" stroke-width="1" opacity=".6" fill="none"/><path d="M2 38L20 46L62 32" stroke="#0b1f33" stroke-width="1" opacity=".6" fill="none"/><path d="M2 40.5L20 48.5L62 34.5" stroke="#0b1f33" stroke-width="1" opacity=".6" fill="none"/><polygon points="8.3 30.9 14.2 28.9 32.2 36.9 26.3 38.9" fill="#60a5fa"/><polygon points="26.3 38.9 32.2 36.9 32.2 46.9 26.3 48.9" fill="#60a5fa" opacity=".85"/><polygon points="31.8 23.1 37.7 21.1 55.7 29.1 49.8 31.1" fill="#60a5fa"/><polygon points="49.8 31.1 55.7 29.1 55.7 39.1 49.8 41.1" fill="#60a5fa" opacity=".85"/><ellipse cx="32" cy="30" rx="6.5" ry="3.2" fill="none" stroke="#0b1f33" stroke-width="2" transform="rotate(-21 32 30)"/></g><text x="86" y="52" font-size="42" font-weight="500" letter-spacing="0.5" fill="#ffffff" font-family="system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif">Finex</text><text x="88" y="74" font-size="12.5" font-weight="500" letter-spacing="6.5" fill="#94a3b8" font-family="system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif">FOREX</text></svg></a>
-  <nav><a href="#rates">Rates</a><a href="#how">How it works</a><a href="#visit">Visit us</a><a href="#about">About</a><a class="call" href="tel:+16046812062">Call 604-681-2062</a></nav>
+  <nav><a href="#rates">Rates</a><a href="#bullion">Bullion</a><a href="#visit">Visit us</a><a href="#about">About</a><a class="call" href="tel:+16046812062">Call 604-681-2062</a></nav>
 </div></header>
 
 <div class="hero"><div class="wrap">
   <div>
     <h1>Currency exchange in downtown Vancouver</h1>
     <p class="lead">Buy and sell foreign cash at competitive rates, served in person at our West Pender Street office.</p>
-    <div class="pills"><span class="pill">US dollars, euros, pounds and more</span><span class="pill">FINTRAC-registered MSB</span><span class="pill">Walk-ins welcome</span></div>
+    <div class="pills"><span class="pill">All major currencies</span><span class="pill">Gold bullion</span><span class="pill">FINTRAC-registered MSB</span></div>
   </div>
   <div class="board" id="rates">
     <h2>Today's rates <small id="updated">loading…</small></h2>
@@ -85,13 +86,13 @@
   </div>
 </div></div>
 
-<section id="how" class="alt"><div class="wrap">
-  <h2 class="t">How it works</h2>
-  <p class="sub">A quick, simple visit.</p>
-  <div class="grid3">
-    <div class="card"><div class="num">1</div><h3>Check today's rate</h3><p>See the board above, or call us. For large amounts, call ahead so we can have the cash ready.</p></div>
-    <div class="card"><div class="num">2</div><h3>Bring photo ID</h3><p>Bring valid government-issued photo ID (passport, driver's licence or provincial ID card). Canadian law requires us to identify our customers.</p></div>
-    <div class="card"><div class="num">3</div><h3>Exchange at the counter</h3><p>We confirm the rate, count your cash with you, and give you a printed receipt.</p></div>
+<section id="bullion" class="alt"><div class="wrap">
+  <h2 class="t">Gold bullion</h2>
+  <p class="sub">We buy and sell gold coins. Prices in Canadian dollars per coin.</p>
+  <div class="board bullion">
+    <h2>Today's bullion prices <small id="bUpdated">loading…</small></h2>
+    <table><thead><tr><th>Product</th><th class="r">We buy</th><th class="r">We sell</th></tr></thead><tbody id="bullionRows"></tbody></table>
+    <div class="note">Gold prices move during the day; the price at the counter applies. Call ahead to check availability.</div>
   </div>
 </div></section>
 
@@ -101,28 +102,26 @@
     <dl>
       <dt>Address</dt><dd>1135 W Pender St, Vancouver, BC V6E 4R5</dd>
       <dt>Phone</dt><dd><a href="tel:+16046812062">+1 604 681-2062</a></dd>
-      <dt>Email</dt><dd><span class="todo">[your email]</span></dd>
+      <!-- Email: add here when the new address is ready -->
       <dt>Hours</dt><dd>Monday–Friday: 10 am – 5 pm<br>Saturday: 10 am – 2 pm<br>Sunday: closed</dd>
     </dl>
     <a class="btn" href="https://www.google.com/maps/search/?api=1&query=1135+W+Pender+St+Vancouver+BC+V6E+4R5" target="_blank" rel="noopener">Get directions</a>
   </div>
   <div>
     <h2 class="t">Currencies</h2>
-    <p class="sub">We buy and sell cash in the currencies on our rate board. <span class="todo">[List any other currencies you carry or can order]</span></p>
-    <div class="card"><h3>Businesses</h3><p>We also serve businesses. Ask us about opening a business account; we'll need your company registration details and ID for the people who will transact.</p></div>
+    <p class="sub">All currencies are available. Don't see yours on the board? Call us for today's rate.</p>
   </div>
 </div></section>
 
 <section id="about" class="alt"><div class="wrap">
   <h2 class="t">About Finex Forex</h2>
-  <p>Finex Forex Services Ltd. is a money services business registered with FINTRAC (Financial Transactions and Reports Analysis Centre of Canada), registration number <b>M08170237</b>. Like all money services businesses in Canada, we follow federal anti-money-laundering rules: we verify customer identity, keep records, and report certain transactions as the law requires.</p>
-  <p id="privacy"><b>Privacy.</b> We collect the personal information the law requires (such as your name, address, date of birth, occupation and ID details) to provide currency exchange and meet our legal obligations. <span class="todo">[Add: who we share it with (for example our identity-verification provider), where it may be stored or processed, how long we keep it, and how to contact our privacy officer — your Compliance Officer should approve this wording.]</span></p>
+  <p>Finex Forex Services Ltd. is a money services business registered with FINTRAC (Financial Transactions and Reports Analysis Centre of Canada), registration number <b>M08170237</b>.</p>
 </div></section>
 
 <footer><div class="wrap">
   <div><b style="color:#fff">Finex Forex Services Ltd.</b><br>1135 W Pender St, Vancouver, BC V6E 4R5 · <a href="tel:+16046812062">604-681-2062</a>
     <div class="legal">FINTRAC MSB registration M08170237. Rates are indicative and subject to change without notice. © <span id="yr"></span> Finex Forex Services Ltd.</div></div>
-  <div><a href="#rates">Rates</a><br><a href="#how">How it works</a><br><a href="#visit">Visit us</a><br><a href="#privacy">Privacy</a></div>
+  <div><a href="#rates">Rates</a><br><a href="#bullion">Bullion</a><br><a href="#visit">Visit us</a></div>
 </div></footer>
 
 <!-- Fallback copy of rates.json, used when the file cannot be loaded (for example when this page is opened from a computer instead of the web). -->
@@ -142,14 +141,23 @@
         return '<tr><td><span class="code">' + esc(c.code) + '</span><span class="nm">' + esc(c.name) + '</span></td><td class="r">' + fmt(null) + '</td><td class="r">' + fmt(null) + '</td></tr>';
       }).join('') || '<tr><td colspan="3">Call us for today\'s rates.</td></tr>';
       document.getElementById('updated').textContent = 'call or visit for today\'s rate';
+      document.getElementById('bullionRows').innerHTML = (data.bullion || []).map(function (b) {
+        return '<tr><td><span class="code">' + esc(b.name) + '</span></td><td class="r">' + fmt(null) + '</td><td class="r">' + fmt(null) + '</td></tr>';
+      }).join('') || '<tr><td colspan="3">Call us for today\'s prices.</td></tr>';
+      document.getElementById('bUpdated').textContent = 'call or visit for today\'s price';
       return;
     }
+    var money = function (v) { return v > 0 ? '$' + Number(v).toLocaleString('en-CA', { maximumFractionDigits: 2 }) : fmt(null); };
+    document.getElementById('bullionRows').innerHTML = (data.bullion || []).map(function (b) {
+      return '<tr><td><span class="code">' + esc(b.name) + '</span>' + (b.detail ? '<span class="nm">' + esc(b.detail) + '</span>' : '') + '</td><td class="r">' + money(b.buy) + '</td><td class="r">' + money(b.sell) + '</td></tr>';
+    }).join('') || '<tr><td colspan="3">Call us for today\'s prices.</td></tr>';
     var rows = (data.currencies || []).map(function (c) {
       return '<tr><td><span class="code">' + esc(c.code) + '</span><span class="nm">' + esc(c.name) + '</span></td><td class="r">' + fmt(c.buy) + '</td><td class="r">' + fmt(c.sell) + '</td></tr>';
     }).join('');
     document.getElementById('rateRows').innerHTML = rows || '<tr><td colspan="3">Call us for today\'s rates.</td></tr>';
     var u = data.updated ? new Date(data.updated) : null;
     document.getElementById('updated').textContent = u && !isNaN(u) ? 'updated ' + u.toLocaleString('en-CA', { timeZone: 'America/Vancouver', month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' }) : '';
+    document.getElementById('bUpdated').textContent = (data.bullion || []).length ? document.getElementById('updated').textContent : '';
   }
   var fallback = JSON.parse(document.getElementById('ratesFallback').textContent);
   fetch('rates.json', { cache: 'no-store' }).then(function (r) { if (!r.ok) throw 0; return r.json(); }).then(show).catch(function () { show(fallback); });

@@ -68,5 +68,13 @@
       "buy": 0.06868,
       "sell": 0.07774
     }
+  ],
+  "bullion": [
+    {
+      "name": "Gold Maple Leaf",
+      "detail": "1 oz coin",
+      "buy": 4960,
+      "sell": 5215
+    }
   ]
 }
