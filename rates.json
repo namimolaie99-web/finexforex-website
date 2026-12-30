@@ -1,0 +1,9 @@
+{
+  "updated": "2026-12-17T16:00:00-08:00",
+  "base": "CAD",
+  "currencies": [
+    { "code": "USD", "name": "US Dollar", "buy": 1.4099, "sell": 1.4630 },
+    { "code": "EUR", "name": "Euro", "buy": null, "sell": null },
+    { "code": "GBP", "name": "British Pound", "buy": null, "sell": null }
+  ]
+}
